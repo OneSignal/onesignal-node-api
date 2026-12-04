@@ -25,7 +25,7 @@ export class JourneyCondition {
     */
     'excluded_segment_ids'?: Array<string>;
     /**
-    * on_notification_action conditions: the notification action to branch on. Which actions apply depends on the sending node\'s channel.
+    * on_notification_action conditions: the notification action to branch on. The sending node\'s channel must support it. New or changed conditions can\'t use not_received, not_clicked, or not_opened. Older Journeys may still store and return them.
     */
     'action'?: JourneyConditionActionEnum;
     /**
@@ -117,5 +117,5 @@ export class JourneyCondition {
 
 
 export type JourneyConditionKindEnum = "segment_membership" | "on_notification_action" | "event_trigger" ;
-export type JourneyConditionActionEnum = "received" | "clicked" | "opened" ;
+export type JourneyConditionActionEnum = "received" | "clicked" | "opened" | "sent" | "failed" | "unsubscribed" | "reported_as_spam" | "hard_bounced" | "suppressed" | "replied" | "not_received" | "not_clicked" | "not_opened" ;
 
