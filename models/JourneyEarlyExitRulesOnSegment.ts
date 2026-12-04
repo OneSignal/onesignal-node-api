@@ -9,9 +9,13 @@ import { HttpFile } from '../http/http';
 
 export class JourneyEarlyExitRulesOnSegment {
     /**
-    * Exit when the user enters any of these segments.
+    * The user exits the Journey when they belong to any included segment and no excluded segments.
     */
     'included_segment_ids'?: Array<string>;
+    /**
+    * If the user belongs to any excluded segment, this rule does not trigger an exit. The response omits this field when the list is empty.
+    */
+    'excluded_segment_ids'?: Array<string>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -19,6 +23,12 @@ export class JourneyEarlyExitRulesOnSegment {
         {
             "name": "included_segment_ids",
             "baseName": "included_segment_ids",
+            "type": "Array<string>",
+            "format": ""
+        },
+        {
+            "name": "excluded_segment_ids",
+            "baseName": "excluded_segment_ids",
             "type": "Array<string>",
             "format": ""
         }    ];
