@@ -28,6 +28,18 @@ ExportSubscriptionsRequestBody.attributeTypeMap = [
         "baseName": "segment_name",
         "type": "string",
         "format": ""
+    },
+    {
+        "name": "segment_id",
+        "baseName": "segment_id",
+        "type": "string",
+        "format": ""
+    },
+    {
+        "name": "include_unsubscribed",
+        "baseName": "include_unsubscribed",
+        "type": "boolean",
+        "format": ""
     }
 ];
 //# sourceMappingURL=ExportSubscriptionsRequestBody.js.map

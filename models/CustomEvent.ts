@@ -9,7 +9,7 @@ import { HttpFile } from '../http/http';
 
 export class CustomEvent {
     /**
-    * The identifier or name of the event. Maximum 128 characters.
+    * The identifier or name of the event. Maximum 512 bytes. Names are measured in bytes, so a name made of multi-byte characters reaches the limit sooner than its character count suggests.
     */
     'name': string;
     /**
