@@ -25,4 +25,4 @@ export declare class JourneyCondition {
     constructor();
 }
 export type JourneyConditionKindEnum = "segment_membership" | "on_notification_action" | "event_trigger";
-export type JourneyConditionActionEnum = "received" | "clicked" | "opened";
+export type JourneyConditionActionEnum = "received" | "clicked" | "opened" | "sent" | "failed" | "unsubscribed" | "reported_as_spam" | "hard_bounced" | "suppressed" | "replied" | "not_received" | "not_clicked" | "not_opened";
