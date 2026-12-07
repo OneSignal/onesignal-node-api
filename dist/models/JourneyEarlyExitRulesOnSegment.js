@@ -16,6 +16,12 @@ JourneyEarlyExitRulesOnSegment.attributeTypeMap = [
         "baseName": "included_segment_ids",
         "type": "Array<string>",
         "format": ""
+    },
+    {
+        "name": "excluded_segment_ids",
+        "baseName": "excluded_segment_ids",
+        "type": "Array<string>",
+        "format": ""
     }
 ];
 //# sourceMappingURL=JourneyEarlyExitRulesOnSegment.js.map
