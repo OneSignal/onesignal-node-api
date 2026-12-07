@@ -9,6 +9,9 @@ import { CustomEvent } from './CustomEvent';
 import { HttpFile } from '../http/http';
 
 export class CustomEventsRequest {
+    /**
+    * Array of event objects to be recorded. Maximum size of each event\'s properties is under 2 KB. Maximum size of request is 1 MB.
+    */
     'events': Array<CustomEvent>;
 
     static readonly discriminator: string | undefined = undefined;

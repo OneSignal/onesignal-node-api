@@ -13,7 +13,7 @@ export class JourneyEventAttribute {
     */
     'key': string;
     /**
-    * Comparison operator.
+    * Comparison operator. New or changed conditions can\'t use before or after. Older Journeys may still store and return them.
     */
     'operator': JourneyEventAttributeOperatorEnum;
     /**
