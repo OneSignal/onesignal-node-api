@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.22.0](https://github.com/OneSignal/onesignal-node-api/compare/v5.21.0...v5.22.0) (2026-12-07)
+
+### Features
+
+* add v5.22.0 package updates ([21db97e](https://github.com/OneSignal/onesignal-node-api/commit/21db97e1c95b75e998d91bf5b1db6edc121639d0))
+* add v5.22.0 package updates ([#235](https://github.com/OneSignal/onesignal-node-api/issues/235)) ([798d848](https://github.com/OneSignal/onesignal-node-api/commit/798d8480c5dd16e863293beeca9b1043ecc8d0c7))
+
 ## [5.21.0](https://github.com/OneSignal/onesignal-node-api/compare/v5.20.0...v5.21.0) (2026-11-20)
 
 ### Features
