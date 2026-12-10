@@ -27,6 +27,9 @@ class ObjectDefaultApi {
     createCustomEvents(param, options) {
         return this.api.createCustomEvents(param.appId, param.customEventsRequest, options).toPromise();
     }
+    createInAppMessage(param, options) {
+        return this.api.createInAppMessage(param.appId, param.createInAppMessageRequest, options).toPromise();
+    }
     createJourney(param, options) {
         return this.api.createJourney(param.appId, param.createJourneyRequest, options).toPromise();
     }
@@ -50,6 +53,9 @@ class ObjectDefaultApi {
     }
     deleteApiKey(param, options) {
         return this.api.deleteApiKey(param.appId, param.tokenId, options).toPromise();
+    }
+    deleteInAppMessage(param, options) {
+        return this.api.deleteInAppMessage(param.appId, param.inAppMessageId, options).toPromise();
     }
     deleteJourney(param, options) {
         return this.api.deleteJourney(param.appId, param.journeyId, options).toPromise();
@@ -126,6 +132,9 @@ class ObjectDefaultApi {
     listAuditLogs(param, options) {
         return this.api.listAuditLogs(param.organizationId, param.startTime, param.endTime, param.cursor, param.limit, param.appIds, param.actions, param.actorIds, param.actorEmails, param.targetTypes, param.targetIds, param.ipAddresses, options).toPromise();
     }
+    pauseOrResumeInAppMessage(param, options) {
+        return this.api.pauseOrResumeInAppMessage(param.appId, param.inAppMessageId, param.setInAppMessageEnabledRequest, options).toPromise();
+    }
     rotateApiKey(param, options) {
         return this.api.rotateApiKey(param.appId, param.tokenId, options).toPromise();
     }
@@ -143,6 +152,9 @@ class ObjectDefaultApi {
     }
     updateApp(param, options) {
         return this.api.updateApp(param.appId, param.app, options).toPromise();
+    }
+    updateInAppMessage(param, options) {
+        return this.api.updateInAppMessage(param.appId, param.inAppMessageId, param.updateInAppMessageRequest, options).toPromise();
     }
     updateJourney(param, options) {
         return this.api.updateJourney(param.appId, param.journeyId, param.updateJourneyRequest, options).toPromise();
@@ -170,6 +182,15 @@ class ObjectDefaultApi {
     }
     viewApiKeys(param, options) {
         return this.api.viewApiKeys(param.appId, options).toPromise();
+    }
+    viewInAppMessage(param, options) {
+        return this.api.viewInAppMessage(param.appId, param.inAppMessageId, options).toPromise();
+    }
+    viewInAppMessageStats(param, options) {
+        return this.api.viewInAppMessageStats(param.appId, param.inAppMessageId, param.groupBy, param.clickType, param.pageNames, param.elementNames, param.showDeletedPages, param.showDeletedElements, options).toPromise();
+    }
+    viewInAppMessages(param, options) {
+        return this.api.viewInAppMessages(param.appId, param.limit, param.offset, options).toPromise();
     }
     viewJourney(param, options) {
         return this.api.viewJourney(param.appId, param.journeyId, options).toPromise();
