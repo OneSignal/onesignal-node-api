@@ -39,6 +39,10 @@ class PromiseDefaultApi {
         const result = this.api.createCustomEvents(appId, customEventsRequest, _options);
         return result.toPromise();
     }
+    createInAppMessage(appId, createInAppMessageRequest, _options) {
+        const result = this.api.createInAppMessage(appId, createInAppMessageRequest, _options);
+        return result.toPromise();
+    }
     createJourney(appId, createJourneyRequest, _options) {
         const result = this.api.createJourney(appId, createJourneyRequest, _options);
         return result.toPromise();
@@ -69,6 +73,10 @@ class PromiseDefaultApi {
     }
     deleteApiKey(appId, tokenId, _options) {
         const result = this.api.deleteApiKey(appId, tokenId, _options);
+        return result.toPromise();
+    }
+    deleteInAppMessage(appId, inAppMessageId, _options) {
+        const result = this.api.deleteInAppMessage(appId, inAppMessageId, _options);
         return result.toPromise();
     }
     deleteJourney(appId, journeyId, _options) {
@@ -171,6 +179,10 @@ class PromiseDefaultApi {
         const result = this.api.listAuditLogs(organizationId, startTime, endTime, cursor, limit, appIds, actions, actorIds, actorEmails, targetTypes, targetIds, ipAddresses, _options);
         return result.toPromise();
     }
+    pauseOrResumeInAppMessage(appId, inAppMessageId, setInAppMessageEnabledRequest, _options) {
+        const result = this.api.pauseOrResumeInAppMessage(appId, inAppMessageId, setInAppMessageEnabledRequest, _options);
+        return result.toPromise();
+    }
     rotateApiKey(appId, tokenId, _options) {
         const result = this.api.rotateApiKey(appId, tokenId, _options);
         return result.toPromise();
@@ -193,6 +205,10 @@ class PromiseDefaultApi {
     }
     updateApp(appId, app, _options) {
         const result = this.api.updateApp(appId, app, _options);
+        return result.toPromise();
+    }
+    updateInAppMessage(appId, inAppMessageId, updateInAppMessageRequest, _options) {
+        const result = this.api.updateInAppMessage(appId, inAppMessageId, updateInAppMessageRequest, _options);
         return result.toPromise();
     }
     updateJourney(appId, journeyId, updateJourneyRequest, _options) {
@@ -229,6 +245,18 @@ class PromiseDefaultApi {
     }
     viewApiKeys(appId, _options) {
         const result = this.api.viewApiKeys(appId, _options);
+        return result.toPromise();
+    }
+    viewInAppMessage(appId, inAppMessageId, _options) {
+        const result = this.api.viewInAppMessage(appId, inAppMessageId, _options);
+        return result.toPromise();
+    }
+    viewInAppMessageStats(appId, inAppMessageId, groupBy, clickType, pageNames, elementNames, showDeletedPages, showDeletedElements, _options) {
+        const result = this.api.viewInAppMessageStats(appId, inAppMessageId, groupBy, clickType, pageNames, elementNames, showDeletedPages, showDeletedElements, _options);
+        return result.toPromise();
+    }
+    viewInAppMessages(appId, limit, offset, _options) {
+        const result = this.api.viewInAppMessages(appId, limit, offset, _options);
         return result.toPromise();
     }
     viewJourney(appId, journeyId, _options) {

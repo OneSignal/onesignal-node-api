@@ -17,7 +17,7 @@ export class CreateNotificationSuccessResponse {
     */
     'external_id'?: string;
     /**
-    * Polymorphic field: may be an array of human-readable strings and/or an object (for example with `invalid_aliases`, `invalid_external_user_ids`, or `invalid_player_ids`) depending on the API response; HTTP may still be 200 with partial success. Typed SDKs model this loosely so both shapes deserialize.
+    * Polymorphic field: may be an array of human-readable strings and/or an object (for example with `invalid_aliases`, `invalid_external_user_ids`, or `invalid_player_ids`) depending on the API response; HTTP may still be 200 with partial success. Typed SDKs model this loosely so both shapes deserialize. The array can hold more than one reason. If SMS sending is disabled for the app, the array holds one reason per cause: `Sending disabled: volume limit exceeded`, `Sending disabled: spend limit exceeded`, or `Sending disabled: SMS account misconfigured`.
     */
     'errors'?: any;
 
