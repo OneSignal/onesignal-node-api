@@ -4,6 +4,7 @@ import { App } from '../models/App';
 import { CopyTemplateRequest } from '../models/CopyTemplateRequest';
 import { CreateApiKeyRequest } from '../models/CreateApiKeyRequest';
 import { CreateApiKeyResponse } from '../models/CreateApiKeyResponse';
+import { CreateInAppMessageRequest } from '../models/CreateInAppMessageRequest';
 import { CreateJourneyRequest } from '../models/CreateJourneyRequest';
 import { CreateNotificationSuccessResponse } from '../models/CreateNotificationSuccessResponse';
 import { CreateSegmentSuccessResponse } from '../models/CreateSegmentSuccessResponse';
@@ -22,6 +23,12 @@ import { GenericSuccessBoolResponse } from '../models/GenericSuccessBoolResponse
 import { GetNotificationHistoryRequestBody } from '../models/GetNotificationHistoryRequestBody';
 import { GetSegmentSuccessResponse } from '../models/GetSegmentSuccessResponse';
 import { GetSegmentsSuccessResponse } from '../models/GetSegmentsSuccessResponse';
+import { InAppMessageDeleteResponse } from '../models/InAppMessageDeleteResponse';
+import { InAppMessageDetailResponse } from '../models/InAppMessageDetailResponse';
+import { InAppMessageIdResponse } from '../models/InAppMessageIdResponse';
+import { InAppMessageListResponse } from '../models/InAppMessageListResponse';
+import { InAppMessageStatsResponse } from '../models/InAppMessageStatsResponse';
+import { InAppMessageStatusResponse } from '../models/InAppMessageStatusResponse';
 import { Journey } from '../models/Journey';
 import { JourneyListResponse } from '../models/JourneyListResponse';
 import { JourneySchemaResponse } from '../models/JourneySchemaResponse';
@@ -34,6 +41,7 @@ import { NotificationWithMeta } from '../models/NotificationWithMeta';
 import { OutcomesData } from '../models/OutcomesData';
 import { PropertiesBody } from '../models/PropertiesBody';
 import { Segment } from '../models/Segment';
+import { SetInAppMessageEnabledRequest } from '../models/SetInAppMessageEnabledRequest';
 import { StartLiveActivityRequest } from '../models/StartLiveActivityRequest';
 import { StartLiveActivitySuccessResponse } from '../models/StartLiveActivitySuccessResponse';
 import { SubscriptionBody } from '../models/SubscriptionBody';
@@ -41,6 +49,7 @@ import { TemplateResource } from '../models/TemplateResource';
 import { TemplatesListResponse } from '../models/TemplatesListResponse';
 import { TransferSubscriptionRequestBody } from '../models/TransferSubscriptionRequestBody';
 import { UpdateApiKeyRequest } from '../models/UpdateApiKeyRequest';
+import { UpdateInAppMessageRequest } from '../models/UpdateInAppMessageRequest';
 import { UpdateJourneyNodeRequest } from '../models/UpdateJourneyNodeRequest';
 import { UpdateJourneyRequest } from '../models/UpdateJourneyRequest';
 import { UpdateLiveActivityRequest } from '../models/UpdateLiveActivityRequest';
@@ -83,6 +92,10 @@ export interface DefaultApiCreateCustomEventsRequest {
     appId: string;
     customEventsRequest: CustomEventsRequest;
 }
+export interface DefaultApiCreateInAppMessageRequest {
+    appId: string;
+    createInAppMessageRequest: CreateInAppMessageRequest;
+}
 export interface DefaultApiCreateJourneyRequest {
     appId: string;
     createJourneyRequest: CreateJourneyRequest;
@@ -116,6 +129,10 @@ export interface DefaultApiDeleteAliasRequest {
 export interface DefaultApiDeleteApiKeyRequest {
     appId: string;
     tokenId: string;
+}
+export interface DefaultApiDeleteInAppMessageRequest {
+    appId: string;
+    inAppMessageId: string;
 }
 export interface DefaultApiDeleteJourneyRequest {
     appId: string;
@@ -240,6 +257,11 @@ export interface DefaultApiListAuditLogsRequest {
     targetIds?: Array<string>;
     ipAddresses?: Array<string>;
 }
+export interface DefaultApiPauseOrResumeInAppMessageRequest {
+    appId: string;
+    inAppMessageId: string;
+    setInAppMessageEnabledRequest: SetInAppMessageEnabledRequest;
+}
 export interface DefaultApiRotateApiKeyRequest {
     appId: string;
     tokenId: string;
@@ -267,6 +289,11 @@ export interface DefaultApiUpdateApiKeyRequest {
 export interface DefaultApiUpdateAppRequest {
     appId: string;
     app: App;
+}
+export interface DefaultApiUpdateInAppMessageRequest {
+    appId: string;
+    inAppMessageId: string;
+    updateInAppMessageRequest: UpdateInAppMessageRequest;
 }
 export interface DefaultApiUpdateJourneyRequest {
     appId: string;
@@ -314,6 +341,25 @@ export interface DefaultApiUpdateUserRequest {
 export interface DefaultApiViewApiKeysRequest {
     appId: string;
 }
+export interface DefaultApiViewInAppMessageRequest {
+    appId: string;
+    inAppMessageId: string;
+}
+export interface DefaultApiViewInAppMessageStatsRequest {
+    appId: string;
+    inAppMessageId: string;
+    groupBy?: Array<'page_name' | 'element_name'>;
+    clickType?: 'all' | 'first';
+    pageNames?: Array<string>;
+    elementNames?: Array<string>;
+    showDeletedPages?: boolean;
+    showDeletedElements?: boolean;
+}
+export interface DefaultApiViewInAppMessagesRequest {
+    appId: string;
+    limit?: number;
+    offset?: number;
+}
 export interface DefaultApiViewJourneyRequest {
     appId: string;
     journeyId: string;
@@ -348,6 +394,7 @@ export declare class ObjectDefaultApi {
     createApiKey(param: DefaultApiCreateApiKeyRequest, options?: Configuration): Promise<CreateApiKeyResponse>;
     createApp(param: DefaultApiCreateAppRequest, options?: Configuration): Promise<App>;
     createCustomEvents(param: DefaultApiCreateCustomEventsRequest, options?: Configuration): Promise<object>;
+    createInAppMessage(param: DefaultApiCreateInAppMessageRequest, options?: Configuration): Promise<InAppMessageIdResponse>;
     createJourney(param: DefaultApiCreateJourneyRequest, options?: Configuration): Promise<Journey>;
     createNotification(param: DefaultApiCreateNotificationRequest, options?: Configuration): Promise<CreateNotificationSuccessResponse>;
     createSegment(param: DefaultApiCreateSegmentRequest, options?: Configuration): Promise<CreateSegmentSuccessResponse>;
@@ -356,6 +403,7 @@ export declare class ObjectDefaultApi {
     createUser(param: DefaultApiCreateUserRequest, options?: Configuration): Promise<User>;
     deleteAlias(param: DefaultApiDeleteAliasRequest, options?: Configuration): Promise<UserIdentityBody>;
     deleteApiKey(param: DefaultApiDeleteApiKeyRequest, options?: Configuration): Promise<object>;
+    deleteInAppMessage(param: DefaultApiDeleteInAppMessageRequest, options?: Configuration): Promise<InAppMessageDeleteResponse>;
     deleteJourney(param: DefaultApiDeleteJourneyRequest, options?: Configuration): Promise<GenericSuccessBoolResponse>;
     deleteSegment(param: DefaultApiDeleteSegmentRequest, options?: Configuration): Promise<GenericSuccessBoolResponse>;
     deleteSubscription(param: DefaultApiDeleteSubscriptionRequest, options?: Configuration): Promise<void>;
@@ -381,12 +429,14 @@ export declare class ObjectDefaultApi {
     getSegments(param: DefaultApiGetSegmentsRequest, options?: Configuration): Promise<GetSegmentsSuccessResponse>;
     getUser(param: DefaultApiGetUserRequest, options?: Configuration): Promise<User>;
     listAuditLogs(param: DefaultApiListAuditLogsRequest, options?: Configuration): Promise<ListAuditLogsSuccessResponse>;
+    pauseOrResumeInAppMessage(param: DefaultApiPauseOrResumeInAppMessageRequest, options?: Configuration): Promise<InAppMessageStatusResponse>;
     rotateApiKey(param: DefaultApiRotateApiKeyRequest, options?: Configuration): Promise<CreateApiKeyResponse>;
     startLiveActivity(param: DefaultApiStartLiveActivityRequest, options?: Configuration): Promise<StartLiveActivitySuccessResponse>;
     transferSubscription(param: DefaultApiTransferSubscriptionRequest, options?: Configuration): Promise<UserIdentityBody>;
     unsubscribeEmailWithToken(param: DefaultApiUnsubscribeEmailWithTokenRequest, options?: Configuration): Promise<GenericSuccessBoolResponse>;
     updateApiKey(param: DefaultApiUpdateApiKeyRequest, options?: Configuration): Promise<object>;
     updateApp(param: DefaultApiUpdateAppRequest, options?: Configuration): Promise<App>;
+    updateInAppMessage(param: DefaultApiUpdateInAppMessageRequest, options?: Configuration): Promise<InAppMessageIdResponse>;
     updateJourney(param: DefaultApiUpdateJourneyRequest, options?: Configuration): Promise<Journey>;
     updateJourneyNode(param: DefaultApiUpdateJourneyNodeRequest, options?: Configuration): Promise<Journey>;
     updateLiveActivity(param: DefaultApiUpdateLiveActivityRequest, options?: Configuration): Promise<UpdateLiveActivitySuccessResponse>;
@@ -396,6 +446,9 @@ export declare class ObjectDefaultApi {
     updateTemplate(param: DefaultApiUpdateTemplateRequest, options?: Configuration): Promise<TemplateResource>;
     updateUser(param: DefaultApiUpdateUserRequest, options?: Configuration): Promise<PropertiesBody>;
     viewApiKeys(param: DefaultApiViewApiKeysRequest, options?: Configuration): Promise<ApiKeyTokensListResponse>;
+    viewInAppMessage(param: DefaultApiViewInAppMessageRequest, options?: Configuration): Promise<InAppMessageDetailResponse>;
+    viewInAppMessageStats(param: DefaultApiViewInAppMessageStatsRequest, options?: Configuration): Promise<InAppMessageStatsResponse>;
+    viewInAppMessages(param: DefaultApiViewInAppMessagesRequest, options?: Configuration): Promise<InAppMessageListResponse>;
     viewJourney(param: DefaultApiViewJourneyRequest, options?: Configuration): Promise<Journey>;
     viewJourneyStats(param: DefaultApiViewJourneyStatsRequest, options?: Configuration): Promise<JourneyStats>;
     viewJourneys(param: DefaultApiViewJourneysRequest, options?: Configuration): Promise<JourneyListResponse>;
