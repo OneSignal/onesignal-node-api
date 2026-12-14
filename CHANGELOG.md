@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.23.0](https://github.com/OneSignal/onesignal-node-api/compare/v5.22.0...v5.23.0) (2026-12-14)
+
+### Features
+
+* add v5.23.0 package updates ([a00e0fc](https://github.com/OneSignal/onesignal-node-api/commit/a00e0fc3e5babcf5d54aeda74361514aaeb84809))
+* add v5.23.0 package updates ([#239](https://github.com/OneSignal/onesignal-node-api/issues/239)) ([8b35dfa](https://github.com/OneSignal/onesignal-node-api/commit/8b35dfacc7f1d7e3b72281de79bc575ab69b63b4)), references [OneSignal/api-client-libraries#500](https://github.com/OneSignal/api-client-libraries/issues/500) [OneSignal/api-client-libraries#499](https://github.com/OneSignal/api-client-libraries/issues/499)
+
 ## [5.22.0](https://github.com/OneSignal/onesignal-node-api/compare/v5.21.0...v5.22.0) (2026-12-07)
 
 ### Features
