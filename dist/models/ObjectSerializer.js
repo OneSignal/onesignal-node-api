@@ -29,6 +29,8 @@ __exportStar(require("./Button"), exports);
 __exportStar(require("./CopyTemplateRequest"), exports);
 __exportStar(require("./CreateApiKeyRequest"), exports);
 __exportStar(require("./CreateApiKeyResponse"), exports);
+__exportStar(require("./CreateInAppMessageInput"), exports);
+__exportStar(require("./CreateInAppMessageRequest"), exports);
 __exportStar(require("./CreateJourneyRequest"), exports);
 __exportStar(require("./CreateNotificationSuccessResponse"), exports);
 __exportStar(require("./CreateSegmentConflictResponse"), exports);
@@ -65,6 +67,21 @@ __exportStar(require("./GenericSuccessBoolResponse"), exports);
 __exportStar(require("./GetNotificationHistoryRequestBody"), exports);
 __exportStar(require("./GetSegmentSuccessResponse"), exports);
 __exportStar(require("./GetSegmentsSuccessResponse"), exports);
+__exportStar(require("./InAppMessageDeleteResponse"), exports);
+__exportStar(require("./InAppMessageDetail"), exports);
+__exportStar(require("./InAppMessageDetailResponse"), exports);
+__exportStar(require("./InAppMessageIdPayload"), exports);
+__exportStar(require("./InAppMessageIdResponse"), exports);
+__exportStar(require("./InAppMessageListItem"), exports);
+__exportStar(require("./InAppMessageListPayload"), exports);
+__exportStar(require("./InAppMessageListResponse"), exports);
+__exportStar(require("./InAppMessageStatsPayload"), exports);
+__exportStar(require("./InAppMessageStatsResponse"), exports);
+__exportStar(require("./InAppMessageStatsRow"), exports);
+__exportStar(require("./InAppMessageStatusPayload"), exports);
+__exportStar(require("./InAppMessageStatusResponse"), exports);
+__exportStar(require("./InAppMessageTriggerCondition"), exports);
+__exportStar(require("./InAppMessageTriggerSet"), exports);
 __exportStar(require("./Journey"), exports);
 __exportStar(require("./JourneyAudience"), exports);
 __exportStar(require("./JourneyBranch"), exports);
@@ -114,6 +131,7 @@ __exportStar(require("./Segment"), exports);
 __exportStar(require("./SegmentData"), exports);
 __exportStar(require("./SegmentDetails"), exports);
 __exportStar(require("./SegmentNotificationTarget"), exports);
+__exportStar(require("./SetInAppMessageEnabledRequest"), exports);
 __exportStar(require("./StartLiveActivityRequest"), exports);
 __exportStar(require("./StartLiveActivitySuccessResponse"), exports);
 __exportStar(require("./Subscription"), exports);
@@ -123,6 +141,8 @@ __exportStar(require("./TemplateResource"), exports);
 __exportStar(require("./TemplatesListResponse"), exports);
 __exportStar(require("./TransferSubscriptionRequestBody"), exports);
 __exportStar(require("./UpdateApiKeyRequest"), exports);
+__exportStar(require("./UpdateInAppMessageInput"), exports);
+__exportStar(require("./UpdateInAppMessageRequest"), exports);
 __exportStar(require("./UpdateJourneyNodeRequest"), exports);
 __exportStar(require("./UpdateJourneyRequest"), exports);
 __exportStar(require("./UpdateLiveActivityRequest"), exports);
@@ -148,6 +168,8 @@ const Button_1 = require("./Button");
 const CopyTemplateRequest_1 = require("./CopyTemplateRequest");
 const CreateApiKeyRequest_1 = require("./CreateApiKeyRequest");
 const CreateApiKeyResponse_1 = require("./CreateApiKeyResponse");
+const CreateInAppMessageInput_1 = require("./CreateInAppMessageInput");
+const CreateInAppMessageRequest_1 = require("./CreateInAppMessageRequest");
 const CreateJourneyRequest_1 = require("./CreateJourneyRequest");
 const CreateNotificationSuccessResponse_1 = require("./CreateNotificationSuccessResponse");
 const CreateSegmentConflictResponse_1 = require("./CreateSegmentConflictResponse");
@@ -184,6 +206,21 @@ const GenericSuccessBoolResponse_1 = require("./GenericSuccessBoolResponse");
 const GetNotificationHistoryRequestBody_1 = require("./GetNotificationHistoryRequestBody");
 const GetSegmentSuccessResponse_1 = require("./GetSegmentSuccessResponse");
 const GetSegmentsSuccessResponse_1 = require("./GetSegmentsSuccessResponse");
+const InAppMessageDeleteResponse_1 = require("./InAppMessageDeleteResponse");
+const InAppMessageDetail_1 = require("./InAppMessageDetail");
+const InAppMessageDetailResponse_1 = require("./InAppMessageDetailResponse");
+const InAppMessageIdPayload_1 = require("./InAppMessageIdPayload");
+const InAppMessageIdResponse_1 = require("./InAppMessageIdResponse");
+const InAppMessageListItem_1 = require("./InAppMessageListItem");
+const InAppMessageListPayload_1 = require("./InAppMessageListPayload");
+const InAppMessageListResponse_1 = require("./InAppMessageListResponse");
+const InAppMessageStatsPayload_1 = require("./InAppMessageStatsPayload");
+const InAppMessageStatsResponse_1 = require("./InAppMessageStatsResponse");
+const InAppMessageStatsRow_1 = require("./InAppMessageStatsRow");
+const InAppMessageStatusPayload_1 = require("./InAppMessageStatusPayload");
+const InAppMessageStatusResponse_1 = require("./InAppMessageStatusResponse");
+const InAppMessageTriggerCondition_1 = require("./InAppMessageTriggerCondition");
+const InAppMessageTriggerSet_1 = require("./InAppMessageTriggerSet");
 const Journey_1 = require("./Journey");
 const JourneyAudience_1 = require("./JourneyAudience");
 const JourneyBranch_1 = require("./JourneyBranch");
@@ -233,6 +270,7 @@ const Segment_1 = require("./Segment");
 const SegmentData_1 = require("./SegmentData");
 const SegmentDetails_1 = require("./SegmentDetails");
 const SegmentNotificationTarget_1 = require("./SegmentNotificationTarget");
+const SetInAppMessageEnabledRequest_1 = require("./SetInAppMessageEnabledRequest");
 const StartLiveActivityRequest_1 = require("./StartLiveActivityRequest");
 const StartLiveActivitySuccessResponse_1 = require("./StartLiveActivitySuccessResponse");
 const Subscription_1 = require("./Subscription");
@@ -242,6 +280,8 @@ const TemplateResource_1 = require("./TemplateResource");
 const TemplatesListResponse_1 = require("./TemplatesListResponse");
 const TransferSubscriptionRequestBody_1 = require("./TransferSubscriptionRequestBody");
 const UpdateApiKeyRequest_1 = require("./UpdateApiKeyRequest");
+const UpdateInAppMessageInput_1 = require("./UpdateInAppMessageInput");
+const UpdateInAppMessageRequest_1 = require("./UpdateInAppMessageRequest");
 const UpdateJourneyNodeRequest_1 = require("./UpdateJourneyNodeRequest");
 const UpdateJourneyRequest_1 = require("./UpdateJourneyRequest");
 const UpdateLiveActivityRequest_1 = require("./UpdateLiveActivityRequest");
@@ -288,6 +328,13 @@ let enumsMap = new Set([
     "FilterExpressionRelationEnum",
     "FilterExpressionOperatorEnum",
     "GetNotificationHistoryRequestBodyEventsEnum",
+    "InAppMessageDetailStatusEnum",
+    "InAppMessageDetailCreatedSourceEnum",
+    "InAppMessageListItemStatusEnum",
+    "InAppMessageListItemCreatedSourceEnum",
+    "InAppMessageStatusPayloadStatusEnum",
+    "InAppMessageTriggerConditionKindEnum",
+    "InAppMessageTriggerConditionOperatorEnum",
     "JourneyStateEnum",
     "JourneyAudienceKindEnum",
     "JourneyConditionKindEnum",
@@ -336,6 +383,8 @@ let typeMap = {
     "CopyTemplateRequest": CopyTemplateRequest_1.CopyTemplateRequest,
     "CreateApiKeyRequest": CreateApiKeyRequest_1.CreateApiKeyRequest,
     "CreateApiKeyResponse": CreateApiKeyResponse_1.CreateApiKeyResponse,
+    "CreateInAppMessageInput": CreateInAppMessageInput_1.CreateInAppMessageInput,
+    "CreateInAppMessageRequest": CreateInAppMessageRequest_1.CreateInAppMessageRequest,
     "CreateJourneyRequest": CreateJourneyRequest_1.CreateJourneyRequest,
     "CreateNotificationSuccessResponse": CreateNotificationSuccessResponse_1.CreateNotificationSuccessResponse,
     "CreateSegmentConflictResponse": CreateSegmentConflictResponse_1.CreateSegmentConflictResponse,
@@ -372,6 +421,21 @@ let typeMap = {
     "GetNotificationHistoryRequestBody": GetNotificationHistoryRequestBody_1.GetNotificationHistoryRequestBody,
     "GetSegmentSuccessResponse": GetSegmentSuccessResponse_1.GetSegmentSuccessResponse,
     "GetSegmentsSuccessResponse": GetSegmentsSuccessResponse_1.GetSegmentsSuccessResponse,
+    "InAppMessageDeleteResponse": InAppMessageDeleteResponse_1.InAppMessageDeleteResponse,
+    "InAppMessageDetail": InAppMessageDetail_1.InAppMessageDetail,
+    "InAppMessageDetailResponse": InAppMessageDetailResponse_1.InAppMessageDetailResponse,
+    "InAppMessageIdPayload": InAppMessageIdPayload_1.InAppMessageIdPayload,
+    "InAppMessageIdResponse": InAppMessageIdResponse_1.InAppMessageIdResponse,
+    "InAppMessageListItem": InAppMessageListItem_1.InAppMessageListItem,
+    "InAppMessageListPayload": InAppMessageListPayload_1.InAppMessageListPayload,
+    "InAppMessageListResponse": InAppMessageListResponse_1.InAppMessageListResponse,
+    "InAppMessageStatsPayload": InAppMessageStatsPayload_1.InAppMessageStatsPayload,
+    "InAppMessageStatsResponse": InAppMessageStatsResponse_1.InAppMessageStatsResponse,
+    "InAppMessageStatsRow": InAppMessageStatsRow_1.InAppMessageStatsRow,
+    "InAppMessageStatusPayload": InAppMessageStatusPayload_1.InAppMessageStatusPayload,
+    "InAppMessageStatusResponse": InAppMessageStatusResponse_1.InAppMessageStatusResponse,
+    "InAppMessageTriggerCondition": InAppMessageTriggerCondition_1.InAppMessageTriggerCondition,
+    "InAppMessageTriggerSet": InAppMessageTriggerSet_1.InAppMessageTriggerSet,
     "Journey": Journey_1.Journey,
     "JourneyAudience": JourneyAudience_1.JourneyAudience,
     "JourneyBranch": JourneyBranch_1.JourneyBranch,
@@ -421,6 +485,7 @@ let typeMap = {
     "SegmentData": SegmentData_1.SegmentData,
     "SegmentDetails": SegmentDetails_1.SegmentDetails,
     "SegmentNotificationTarget": SegmentNotificationTarget_1.SegmentNotificationTarget,
+    "SetInAppMessageEnabledRequest": SetInAppMessageEnabledRequest_1.SetInAppMessageEnabledRequest,
     "StartLiveActivityRequest": StartLiveActivityRequest_1.StartLiveActivityRequest,
     "StartLiveActivitySuccessResponse": StartLiveActivitySuccessResponse_1.StartLiveActivitySuccessResponse,
     "Subscription": Subscription_1.Subscription,
@@ -430,6 +495,8 @@ let typeMap = {
     "TemplatesListResponse": TemplatesListResponse_1.TemplatesListResponse,
     "TransferSubscriptionRequestBody": TransferSubscriptionRequestBody_1.TransferSubscriptionRequestBody,
     "UpdateApiKeyRequest": UpdateApiKeyRequest_1.UpdateApiKeyRequest,
+    "UpdateInAppMessageInput": UpdateInAppMessageInput_1.UpdateInAppMessageInput,
+    "UpdateInAppMessageRequest": UpdateInAppMessageRequest_1.UpdateInAppMessageRequest,
     "UpdateJourneyNodeRequest": UpdateJourneyNodeRequest_1.UpdateJourneyNodeRequest,
     "UpdateJourneyRequest": UpdateJourneyRequest_1.UpdateJourneyRequest,
     "UpdateLiveActivityRequest": UpdateLiveActivityRequest_1.UpdateLiveActivityRequest,

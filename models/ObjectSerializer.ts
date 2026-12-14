@@ -12,6 +12,8 @@ export * from './Button';
 export * from './CopyTemplateRequest';
 export * from './CreateApiKeyRequest';
 export * from './CreateApiKeyResponse';
+export * from './CreateInAppMessageInput';
+export * from './CreateInAppMessageRequest';
 export * from './CreateJourneyRequest';
 export * from './CreateNotificationSuccessResponse';
 export * from './CreateSegmentConflictResponse';
@@ -48,6 +50,21 @@ export * from './GenericSuccessBoolResponse';
 export * from './GetNotificationHistoryRequestBody';
 export * from './GetSegmentSuccessResponse';
 export * from './GetSegmentsSuccessResponse';
+export * from './InAppMessageDeleteResponse';
+export * from './InAppMessageDetail';
+export * from './InAppMessageDetailResponse';
+export * from './InAppMessageIdPayload';
+export * from './InAppMessageIdResponse';
+export * from './InAppMessageListItem';
+export * from './InAppMessageListPayload';
+export * from './InAppMessageListResponse';
+export * from './InAppMessageStatsPayload';
+export * from './InAppMessageStatsResponse';
+export * from './InAppMessageStatsRow';
+export * from './InAppMessageStatusPayload';
+export * from './InAppMessageStatusResponse';
+export * from './InAppMessageTriggerCondition';
+export * from './InAppMessageTriggerSet';
 export * from './Journey';
 export * from './JourneyAudience';
 export * from './JourneyBranch';
@@ -97,6 +114,7 @@ export * from './Segment';
 export * from './SegmentData';
 export * from './SegmentDetails';
 export * from './SegmentNotificationTarget';
+export * from './SetInAppMessageEnabledRequest';
 export * from './StartLiveActivityRequest';
 export * from './StartLiveActivitySuccessResponse';
 export * from './Subscription';
@@ -106,6 +124,8 @@ export * from './TemplateResource';
 export * from './TemplatesListResponse';
 export * from './TransferSubscriptionRequestBody';
 export * from './UpdateApiKeyRequest';
+export * from './UpdateInAppMessageInput';
+export * from './UpdateInAppMessageRequest';
 export * from './UpdateJourneyNodeRequest';
 export * from './UpdateJourneyRequest';
 export * from './UpdateLiveActivityRequest';
@@ -132,6 +152,8 @@ import { Button } from './Button';
 import { CopyTemplateRequest } from './CopyTemplateRequest';
 import { CreateApiKeyRequest , CreateApiKeyRequestIpAllowlistModeEnum    } from './CreateApiKeyRequest';
 import { CreateApiKeyResponse } from './CreateApiKeyResponse';
+import { CreateInAppMessageInput } from './CreateInAppMessageInput';
+import { CreateInAppMessageRequest } from './CreateInAppMessageRequest';
 import { CreateJourneyRequest } from './CreateJourneyRequest';
 import { CreateNotificationSuccessResponse } from './CreateNotificationSuccessResponse';
 import { CreateSegmentConflictResponse } from './CreateSegmentConflictResponse';
@@ -168,6 +190,21 @@ import { GenericSuccessBoolResponse } from './GenericSuccessBoolResponse';
 import { GetNotificationHistoryRequestBody, GetNotificationHistoryRequestBodyEventsEnum     } from './GetNotificationHistoryRequestBody';
 import { GetSegmentSuccessResponse } from './GetSegmentSuccessResponse';
 import { GetSegmentsSuccessResponse } from './GetSegmentsSuccessResponse';
+import { InAppMessageDeleteResponse } from './InAppMessageDeleteResponse';
+import { InAppMessageDetail   , InAppMessageDetailStatusEnum       , InAppMessageDetailCreatedSourceEnum           } from './InAppMessageDetail';
+import { InAppMessageDetailResponse } from './InAppMessageDetailResponse';
+import { InAppMessageIdPayload } from './InAppMessageIdPayload';
+import { InAppMessageIdResponse } from './InAppMessageIdResponse';
+import { InAppMessageListItem   , InAppMessageListItemStatusEnum       , InAppMessageListItemCreatedSourceEnum    } from './InAppMessageListItem';
+import { InAppMessageListPayload } from './InAppMessageListPayload';
+import { InAppMessageListResponse } from './InAppMessageListResponse';
+import { InAppMessageStatsPayload } from './InAppMessageStatsPayload';
+import { InAppMessageStatsResponse } from './InAppMessageStatsResponse';
+import { InAppMessageStatsRow } from './InAppMessageStatsRow';
+import { InAppMessageStatusPayload, InAppMessageStatusPayloadStatusEnum   } from './InAppMessageStatusPayload';
+import { InAppMessageStatusResponse } from './InAppMessageStatusResponse';
+import { InAppMessageTriggerCondition , InAppMessageTriggerConditionKindEnum   , InAppMessageTriggerConditionOperatorEnum    } from './InAppMessageTriggerCondition';
+import { InAppMessageTriggerSet } from './InAppMessageTriggerSet';
 import { Journey    , JourneyStateEnum              } from './Journey';
 import { JourneyAudience, JourneyAudienceKindEnum        } from './JourneyAudience';
 import { JourneyBranch } from './JourneyBranch';
@@ -217,6 +254,7 @@ import { Segment } from './Segment';
 import { SegmentData } from './SegmentData';
 import { SegmentDetails    , SegmentDetailsSourceEnum    } from './SegmentDetails';
 import { SegmentNotificationTarget } from './SegmentNotificationTarget';
+import { SetInAppMessageEnabledRequest } from './SetInAppMessageEnabledRequest';
 import { StartLiveActivityRequest , StartLiveActivityRequestEventEnum                 } from './StartLiveActivityRequest';
 import { StartLiveActivitySuccessResponse } from './StartLiveActivitySuccessResponse';
 import { Subscription , SubscriptionTypeEnum                  } from './Subscription';
@@ -226,6 +264,8 @@ import { TemplateResource    , TemplateResourceChannelEnum    } from './Template
 import { TemplatesListResponse } from './TemplatesListResponse';
 import { TransferSubscriptionRequestBody } from './TransferSubscriptionRequestBody';
 import { UpdateApiKeyRequest , UpdateApiKeyRequestIpAllowlistModeEnum    } from './UpdateApiKeyRequest';
+import { UpdateInAppMessageInput } from './UpdateInAppMessageInput';
+import { UpdateInAppMessageRequest } from './UpdateInAppMessageRequest';
 import { UpdateJourneyNodeRequest   , UpdateJourneyNodeRequestRelativeToEnum               } from './UpdateJourneyNodeRequest';
 import { UpdateJourneyRequest       , UpdateJourneyRequestStateEnum    } from './UpdateJourneyRequest';
 import { UpdateLiveActivityRequest , UpdateLiveActivityRequestEventEnum            } from './UpdateLiveActivityRequest';
@@ -277,6 +317,13 @@ let enumsMap: Set<string> = new Set<string>([
     "FilterExpressionRelationEnum",
     "FilterExpressionOperatorEnum",
     "GetNotificationHistoryRequestBodyEventsEnum",
+    "InAppMessageDetailStatusEnum",
+    "InAppMessageDetailCreatedSourceEnum",
+    "InAppMessageListItemStatusEnum",
+    "InAppMessageListItemCreatedSourceEnum",
+    "InAppMessageStatusPayloadStatusEnum",
+    "InAppMessageTriggerConditionKindEnum",
+    "InAppMessageTriggerConditionOperatorEnum",
     "JourneyStateEnum",
     "JourneyAudienceKindEnum",
     "JourneyConditionKindEnum",
@@ -326,6 +373,8 @@ let typeMap: {[index: string]: any} = {
     "CopyTemplateRequest": CopyTemplateRequest,
     "CreateApiKeyRequest": CreateApiKeyRequest,
     "CreateApiKeyResponse": CreateApiKeyResponse,
+    "CreateInAppMessageInput": CreateInAppMessageInput,
+    "CreateInAppMessageRequest": CreateInAppMessageRequest,
     "CreateJourneyRequest": CreateJourneyRequest,
     "CreateNotificationSuccessResponse": CreateNotificationSuccessResponse,
     "CreateSegmentConflictResponse": CreateSegmentConflictResponse,
@@ -362,6 +411,21 @@ let typeMap: {[index: string]: any} = {
     "GetNotificationHistoryRequestBody": GetNotificationHistoryRequestBody,
     "GetSegmentSuccessResponse": GetSegmentSuccessResponse,
     "GetSegmentsSuccessResponse": GetSegmentsSuccessResponse,
+    "InAppMessageDeleteResponse": InAppMessageDeleteResponse,
+    "InAppMessageDetail": InAppMessageDetail,
+    "InAppMessageDetailResponse": InAppMessageDetailResponse,
+    "InAppMessageIdPayload": InAppMessageIdPayload,
+    "InAppMessageIdResponse": InAppMessageIdResponse,
+    "InAppMessageListItem": InAppMessageListItem,
+    "InAppMessageListPayload": InAppMessageListPayload,
+    "InAppMessageListResponse": InAppMessageListResponse,
+    "InAppMessageStatsPayload": InAppMessageStatsPayload,
+    "InAppMessageStatsResponse": InAppMessageStatsResponse,
+    "InAppMessageStatsRow": InAppMessageStatsRow,
+    "InAppMessageStatusPayload": InAppMessageStatusPayload,
+    "InAppMessageStatusResponse": InAppMessageStatusResponse,
+    "InAppMessageTriggerCondition": InAppMessageTriggerCondition,
+    "InAppMessageTriggerSet": InAppMessageTriggerSet,
     "Journey": Journey,
     "JourneyAudience": JourneyAudience,
     "JourneyBranch": JourneyBranch,
@@ -411,6 +475,7 @@ let typeMap: {[index: string]: any} = {
     "SegmentData": SegmentData,
     "SegmentDetails": SegmentDetails,
     "SegmentNotificationTarget": SegmentNotificationTarget,
+    "SetInAppMessageEnabledRequest": SetInAppMessageEnabledRequest,
     "StartLiveActivityRequest": StartLiveActivityRequest,
     "StartLiveActivitySuccessResponse": StartLiveActivitySuccessResponse,
     "Subscription": Subscription,
@@ -420,6 +485,8 @@ let typeMap: {[index: string]: any} = {
     "TemplatesListResponse": TemplatesListResponse,
     "TransferSubscriptionRequestBody": TransferSubscriptionRequestBody,
     "UpdateApiKeyRequest": UpdateApiKeyRequest,
+    "UpdateInAppMessageInput": UpdateInAppMessageInput,
+    "UpdateInAppMessageRequest": UpdateInAppMessageRequest,
     "UpdateJourneyNodeRequest": UpdateJourneyNodeRequest,
     "UpdateJourneyRequest": UpdateJourneyRequest,
     "UpdateLiveActivityRequest": UpdateLiveActivityRequest,

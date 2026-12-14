@@ -16,6 +16,8 @@ import { Button } from '../models/Button';
 import { CopyTemplateRequest } from '../models/CopyTemplateRequest';
 import { CreateApiKeyRequest } from '../models/CreateApiKeyRequest';
 import { CreateApiKeyResponse } from '../models/CreateApiKeyResponse';
+import { CreateInAppMessageInput } from '../models/CreateInAppMessageInput';
+import { CreateInAppMessageRequest } from '../models/CreateInAppMessageRequest';
 import { CreateJourneyRequest } from '../models/CreateJourneyRequest';
 import { CreateNotificationSuccessResponse } from '../models/CreateNotificationSuccessResponse';
 import { CreateSegmentConflictResponse } from '../models/CreateSegmentConflictResponse';
@@ -52,6 +54,21 @@ import { GenericSuccessBoolResponse } from '../models/GenericSuccessBoolResponse
 import { GetNotificationHistoryRequestBody } from '../models/GetNotificationHistoryRequestBody';
 import { GetSegmentSuccessResponse } from '../models/GetSegmentSuccessResponse';
 import { GetSegmentsSuccessResponse } from '../models/GetSegmentsSuccessResponse';
+import { InAppMessageDeleteResponse } from '../models/InAppMessageDeleteResponse';
+import { InAppMessageDetail } from '../models/InAppMessageDetail';
+import { InAppMessageDetailResponse } from '../models/InAppMessageDetailResponse';
+import { InAppMessageIdPayload } from '../models/InAppMessageIdPayload';
+import { InAppMessageIdResponse } from '../models/InAppMessageIdResponse';
+import { InAppMessageListItem } from '../models/InAppMessageListItem';
+import { InAppMessageListPayload } from '../models/InAppMessageListPayload';
+import { InAppMessageListResponse } from '../models/InAppMessageListResponse';
+import { InAppMessageStatsPayload } from '../models/InAppMessageStatsPayload';
+import { InAppMessageStatsResponse } from '../models/InAppMessageStatsResponse';
+import { InAppMessageStatsRow } from '../models/InAppMessageStatsRow';
+import { InAppMessageStatusPayload } from '../models/InAppMessageStatusPayload';
+import { InAppMessageStatusResponse } from '../models/InAppMessageStatusResponse';
+import { InAppMessageTriggerCondition } from '../models/InAppMessageTriggerCondition';
+import { InAppMessageTriggerSet } from '../models/InAppMessageTriggerSet';
 import { Journey } from '../models/Journey';
 import { JourneyAudience } from '../models/JourneyAudience';
 import { JourneyBranch } from '../models/JourneyBranch';
@@ -101,6 +118,7 @@ import { Segment } from '../models/Segment';
 import { SegmentData } from '../models/SegmentData';
 import { SegmentDetails } from '../models/SegmentDetails';
 import { SegmentNotificationTarget } from '../models/SegmentNotificationTarget';
+import { SetInAppMessageEnabledRequest } from '../models/SetInAppMessageEnabledRequest';
 import { StartLiveActivityRequest } from '../models/StartLiveActivityRequest';
 import { StartLiveActivitySuccessResponse } from '../models/StartLiveActivitySuccessResponse';
 import { Subscription } from '../models/Subscription';
@@ -110,6 +128,8 @@ import { TemplateResource } from '../models/TemplateResource';
 import { TemplatesListResponse } from '../models/TemplatesListResponse';
 import { TransferSubscriptionRequestBody } from '../models/TransferSubscriptionRequestBody';
 import { UpdateApiKeyRequest } from '../models/UpdateApiKeyRequest';
+import { UpdateInAppMessageInput } from '../models/UpdateInAppMessageInput';
+import { UpdateInAppMessageRequest } from '../models/UpdateInAppMessageRequest';
 import { UpdateJourneyNodeRequest } from '../models/UpdateJourneyNodeRequest';
 import { UpdateJourneyRequest } from '../models/UpdateJourneyRequest';
 import { UpdateLiveActivityRequest } from '../models/UpdateLiveActivityRequest';
@@ -248,6 +268,21 @@ export interface DefaultApiCreateCustomEventsRequest {
     customEventsRequest: CustomEventsRequest
 }
 
+export interface DefaultApiCreateInAppMessageRequest {
+    /**
+     * Your OneSignal App ID in UUID v4 format.
+     * @type string
+     * @memberof DefaultApicreateInAppMessage
+     */
+    appId: string
+    /**
+     * 
+     * @type CreateInAppMessageRequest
+     * @memberof DefaultApicreateInAppMessage
+     */
+    createInAppMessageRequest: CreateInAppMessageRequest
+}
+
 export interface DefaultApiCreateJourneyRequest {
     /**
      * Your OneSignal App ID in UUID v4 format.
@@ -378,6 +413,21 @@ export interface DefaultApiDeleteApiKeyRequest {
      * @memberof DefaultApideleteApiKey
      */
     tokenId: string
+}
+
+export interface DefaultApiDeleteInAppMessageRequest {
+    /**
+     * Your OneSignal App ID in UUID v4 format.
+     * @type string
+     * @memberof DefaultApideleteInAppMessage
+     */
+    appId: string
+    /**
+     * UUID of the in-app message to delete.
+     * @type string
+     * @memberof DefaultApideleteInAppMessage
+     */
+    inAppMessageId: string
 }
 
 export interface DefaultApiDeleteJourneyRequest {
@@ -893,6 +943,27 @@ export interface DefaultApiListAuditLogsRequest {
     ipAddresses?: Array<string>
 }
 
+export interface DefaultApiPauseOrResumeInAppMessageRequest {
+    /**
+     * Your OneSignal App ID in UUID v4 format.
+     * @type string
+     * @memberof DefaultApipauseOrResumeInAppMessage
+     */
+    appId: string
+    /**
+     * UUID of the in-app message to pause or resume.
+     * @type string
+     * @memberof DefaultApipauseOrResumeInAppMessage
+     */
+    inAppMessageId: string
+    /**
+     * 
+     * @type SetInAppMessageEnabledRequest
+     * @memberof DefaultApipauseOrResumeInAppMessage
+     */
+    setInAppMessageEnabledRequest: SetInAppMessageEnabledRequest
+}
+
 export interface DefaultApiRotateApiKeyRequest {
     /**
      * 
@@ -1005,6 +1076,27 @@ export interface DefaultApiUpdateAppRequest {
      * @memberof DefaultApiupdateApp
      */
     app: App
+}
+
+export interface DefaultApiUpdateInAppMessageRequest {
+    /**
+     * Your OneSignal App ID in UUID v4 format.
+     * @type string
+     * @memberof DefaultApiupdateInAppMessage
+     */
+    appId: string
+    /**
+     * UUID of the in-app message to update.
+     * @type string
+     * @memberof DefaultApiupdateInAppMessage
+     */
+    inAppMessageId: string
+    /**
+     * 
+     * @type UpdateInAppMessageRequest
+     * @memberof DefaultApiupdateInAppMessage
+     */
+    updateInAppMessageRequest: UpdateInAppMessageRequest
 }
 
 export interface DefaultApiUpdateJourneyRequest {
@@ -1202,6 +1294,93 @@ export interface DefaultApiViewApiKeysRequest {
     appId: string
 }
 
+export interface DefaultApiViewInAppMessageRequest {
+    /**
+     * Your OneSignal App ID in UUID v4 format.
+     * @type string
+     * @memberof DefaultApiviewInAppMessage
+     */
+    appId: string
+    /**
+     * UUID of the in-app message to retrieve.
+     * @type string
+     * @memberof DefaultApiviewInAppMessage
+     */
+    inAppMessageId: string
+}
+
+export interface DefaultApiViewInAppMessageStatsRequest {
+    /**
+     * Your OneSignal App ID in UUID v4 format.
+     * @type string
+     * @memberof DefaultApiviewInAppMessageStats
+     */
+    appId: string
+    /**
+     * UUID of the in-app message to retrieve stats for.
+     * @type string
+     * @memberof DefaultApiviewInAppMessageStats
+     */
+    inAppMessageId: string
+    /**
+     * Dimensions each row is grouped by: &#x60;page_name&#x60;, &#x60;element_name&#x60;, or both, comma-separated. Omit for a single row of totals for the whole in-app message.
+     * @type Array&lt;&#39;page_name&#39; | &#39;element_name&#39;&gt;
+     * @memberof DefaultApiviewInAppMessageStats
+     */
+    groupBy?: Array<'page_name' | 'element_name'>
+    /**
+     * Which clicks the &#x60;clicks&#x60; field counts. &#x60;all&#x60; counts every click. &#x60;first&#x60; counts only the first click a user makes on the in-app message. Later clicks on any element are not counted.
+     * @type &#39;all&#39; | &#39;first&#39;
+     * @memberof DefaultApiviewInAppMessageStats
+     */
+    clickType?: 'all' | 'first'
+    /**
+     * Only include these pages, comma-separated. Requires &#x60;page_name&#x60; in &#x60;group_by&#x60;.
+     * @type Array&lt;string&gt;
+     * @memberof DefaultApiviewInAppMessageStats
+     */
+    pageNames?: Array<string>
+    /**
+     * Only include these clickable elements, comma-separated. For custom HTML in-app messages, element names are the &#x60;data-onesignal-unique-label&#x60; values. Requires &#x60;element_name&#x60; in &#x60;group_by&#x60;.
+     * @type Array&lt;string&gt;
+     * @memberof DefaultApiviewInAppMessageStats
+     */
+    elementNames?: Array<string>
+    /**
+     * Include pages that have been removed from the in-app message. No effect without &#x60;group_by&#x60;.
+     * @type boolean
+     * @memberof DefaultApiviewInAppMessageStats
+     */
+    showDeletedPages?: boolean
+    /**
+     * Include clickable elements that have been removed from the in-app message. No effect without &#x60;group_by&#x60;.
+     * @type boolean
+     * @memberof DefaultApiviewInAppMessageStats
+     */
+    showDeletedElements?: boolean
+}
+
+export interface DefaultApiViewInAppMessagesRequest {
+    /**
+     * Your OneSignal App ID in UUID v4 format.
+     * @type string
+     * @memberof DefaultApiviewInAppMessages
+     */
+    appId: string
+    /**
+     * In-app messages per page, up to &#x60;20&#x60;. A larger value returns &#x60;20&#x60;. A value below &#x60;1&#x60; also returns &#x60;20&#x60;.
+     * @type number
+     * @memberof DefaultApiviewInAppMessages
+     */
+    limit?: number
+    /**
+     * Number of in-app messages to skip.
+     * @type number
+     * @memberof DefaultApiviewInAppMessages
+     */
+    offset?: number
+}
+
 export interface DefaultApiViewJourneyRequest {
     /**
      * Your OneSignal App ID in UUID v4 format.
@@ -1370,6 +1549,15 @@ export class ObjectDefaultApi {
     }
 
     /**
+     * Create a custom HTML in-app message with a schedule, audience, and triggers. Returns the `id` of the new in-app message. The in-app message is shown full screen with no margin.
+     * Create in-app message
+     * @param param the request object
+     */
+    public createInAppMessage(param: DefaultApiCreateInAppMessageRequest, options?: Configuration): Promise<InAppMessageIdResponse> {
+        return this.api.createInAppMessage(param.appId, param.createInAppMessageRequest,  options).toPromise();
+    }
+
+    /**
      * The Journeys API is in beta. Endpoints and response fields can still change. Create a new journey with an audience and a node graph. Journeys are always created in the draft state. The authenticated App API key must have permission to create journeys.
      * Create journey
      * @param param the request object
@@ -1436,6 +1624,15 @@ export class ObjectDefaultApi {
      */
     public deleteApiKey(param: DefaultApiDeleteApiKeyRequest, options?: Configuration): Promise<object> {
         return this.api.deleteApiKey(param.appId, param.tokenId,  options).toPromise();
+    }
+
+    /**
+     * Permanently delete an in-app message by its UUID. Deletion cannot be undone. An in-app message used by a Journey cannot be deleted.
+     * Delete in-app message
+     * @param param the request object
+     */
+    public deleteInAppMessage(param: DefaultApiDeleteInAppMessageRequest, options?: Configuration): Promise<InAppMessageDeleteResponse> {
+        return this.api.deleteInAppMessage(param.appId, param.inAppMessageId,  options).toPromise();
     }
 
     /**
@@ -1659,6 +1856,15 @@ export class ObjectDefaultApi {
     }
 
     /**
+     * Pause or resume delivery of an in-app message without changing its content. A paused in-app message is not shown to anyone.
+     * Pause or resume in-app message
+     * @param param the request object
+     */
+    public pauseOrResumeInAppMessage(param: DefaultApiPauseOrResumeInAppMessageRequest, options?: Configuration): Promise<InAppMessageStatusResponse> {
+        return this.api.pauseOrResumeInAppMessage(param.appId, param.inAppMessageId, param.setInAppMessageEnabledRequest,  options).toPromise();
+    }
+
+    /**
      * Rotate a Rich Authentication Token (App API Key) for a OneSignal app. Rotating a key revokes the current token and generates a new one under the same configuration—ideal when a token is lost or compromised but you don’t want to recreate and reconfigure it from scratch.
      * Rotate API key
      * @param param the request object
@@ -1709,6 +1915,15 @@ export class ObjectDefaultApi {
      */
     public updateApp(param: DefaultApiUpdateAppRequest, options?: Configuration): Promise<App> {
         return this.api.updateApp(param.appId, param.app,  options).toPromise();
+    }
+
+    /**
+     * Replace a custom HTML in-app message\'s definition. An update replaces the whole in-app message and is not a patch: `html`, `start_time`, `end_time`, and `triggers` are required on every request. Read the in-app message with View in-app message first and send the stored values back for anything you are not changing.
+     * Update in-app message
+     * @param param the request object
+     */
+    public updateInAppMessage(param: DefaultApiUpdateInAppMessageRequest, options?: Configuration): Promise<InAppMessageIdResponse> {
+        return this.api.updateInAppMessage(param.appId, param.inAppMessageId, param.updateInAppMessageRequest,  options).toPromise();
     }
 
     /**
@@ -1788,6 +2003,33 @@ export class ObjectDefaultApi {
      */
     public viewApiKeys(param: DefaultApiViewApiKeysRequest, options?: Configuration): Promise<ApiKeyTokensListResponse> {
         return this.api.viewApiKeys(param.appId,  options).toPromise();
+    }
+
+    /**
+     * Retrieve a single in-app message by its UUID, including its HTML, schedule, audience, triggers, and redisplay settings.
+     * View in-app message
+     * @param param the request object
+     */
+    public viewInAppMessage(param: DefaultApiViewInAppMessageRequest, options?: Configuration): Promise<InAppMessageDetailResponse> {
+        return this.api.viewInAppMessage(param.appId, param.inAppMessageId,  options).toPromise();
+    }
+
+    /**
+     * Retrieve all-time impression and click totals for an in-app message. Without `group_by` the response is one row for the whole in-app message. With `group_by` it is one row per page, per clickable element, or per combination of the two.
+     * View in-app message stats
+     * @param param the request object
+     */
+    public viewInAppMessageStats(param: DefaultApiViewInAppMessageStatsRequest, options?: Configuration): Promise<InAppMessageStatsResponse> {
+        return this.api.viewInAppMessageStats(param.appId, param.inAppMessageId, param.groupBy, param.clickType, param.pageNames, param.elementNames, param.showDeletedPages, param.showDeletedElements,  options).toPromise();
+    }
+
+    /**
+     * Retrieve a paginated list of the in-app messages in an app, newest first. Each in-app message is returned in a summary representation; use View in-app message for the HTML, targeting, and triggers.
+     * View in-app messages
+     * @param param the request object
+     */
+    public viewInAppMessages(param: DefaultApiViewInAppMessagesRequest, options?: Configuration): Promise<InAppMessageListResponse> {
+        return this.api.viewInAppMessages(param.appId, param.limit, param.offset,  options).toPromise();
     }
 
     /**

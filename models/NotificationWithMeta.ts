@@ -438,7 +438,7 @@ export class NotificationWithMeta {
     'kind'?: NotificationWithMetaKindEnum;
     'email_warm_up'?: EmailWarmUp;
     /**
-    * Channel: SMS Phone Number used to send SMS. Should be a registered Twilio phone number in E.164 format. 
+    * Channel: SMS The ID of the sender used to send the SMS or MMS. The ID shows in parentheses next to the name of the sender in Settings > SMS / RCS setup > Senders. Depending on the sender, the ID is a UUID, a Messaging Service ID (e.g. `MGxxxxxxxxxxxxxxx`), or a phone number in E.164 format (e.g. `+12065550123`). Defaults to your default sender. If you use per-sender opt-out with a Messaging Service, use the Messaging Service ID, so that opt-outs from any of its numbers apply. 
     */
     'sms_from'?: string;
     /**
