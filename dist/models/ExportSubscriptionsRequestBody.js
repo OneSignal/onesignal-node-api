@@ -40,6 +40,12 @@ ExportSubscriptionsRequestBody.attributeTypeMap = [
         "baseName": "include_unsubscribed",
         "type": "boolean",
         "format": ""
+    },
+    {
+        "name": "subscription_filters",
+        "baseName": "subscription_filters",
+        "type": "Array<ExportSubscriptionsFilter>",
+        "format": ""
     }
 ];
 //# sourceMappingURL=ExportSubscriptionsRequestBody.js.map

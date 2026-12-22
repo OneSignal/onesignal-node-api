@@ -58,6 +58,7 @@ __exportStar(require("./EstimateNotificationRecipientsRequest"), exports);
 __exportStar(require("./EstimateNotificationRecipientsRequestAllOf"), exports);
 __exportStar(require("./EstimateNotificationRecipientsSuccessResponse"), exports);
 __exportStar(require("./ExportEventsSuccessResponse"), exports);
+__exportStar(require("./ExportSubscriptionsFilter"), exports);
 __exportStar(require("./ExportSubscriptionsRequestBody"), exports);
 __exportStar(require("./ExportSubscriptionsSuccessResponse"), exports);
 __exportStar(require("./Filter"), exports);
@@ -197,6 +198,7 @@ const EstimateNotificationRecipientsRequest_1 = require("./EstimateNotificationR
 const EstimateNotificationRecipientsRequestAllOf_1 = require("./EstimateNotificationRecipientsRequestAllOf");
 const EstimateNotificationRecipientsSuccessResponse_1 = require("./EstimateNotificationRecipientsSuccessResponse");
 const ExportEventsSuccessResponse_1 = require("./ExportEventsSuccessResponse");
+const ExportSubscriptionsFilter_1 = require("./ExportSubscriptionsFilter");
 const ExportSubscriptionsRequestBody_1 = require("./ExportSubscriptionsRequestBody");
 const ExportSubscriptionsSuccessResponse_1 = require("./ExportSubscriptionsSuccessResponse");
 const Filter_1 = require("./Filter");
@@ -324,6 +326,8 @@ let enumsMap = new Set([
     "EmailWarmUpRequestStrategyEnum",
     "EstimateNotificationRecipientsRequestTargetChannelEnum",
     "EstimateNotificationRecipientsRequestAllOfTargetChannelEnum",
+    "ExportSubscriptionsFilterFieldEnum",
+    "ExportSubscriptionsFilterRelationEnum",
     "FilterRelationEnum",
     "FilterExpressionRelationEnum",
     "FilterExpressionOperatorEnum",
@@ -412,6 +416,7 @@ let typeMap = {
     "EstimateNotificationRecipientsRequestAllOf": EstimateNotificationRecipientsRequestAllOf_1.EstimateNotificationRecipientsRequestAllOf,
     "EstimateNotificationRecipientsSuccessResponse": EstimateNotificationRecipientsSuccessResponse_1.EstimateNotificationRecipientsSuccessResponse,
     "ExportEventsSuccessResponse": ExportEventsSuccessResponse_1.ExportEventsSuccessResponse,
+    "ExportSubscriptionsFilter": ExportSubscriptionsFilter_1.ExportSubscriptionsFilter,
     "ExportSubscriptionsRequestBody": ExportSubscriptionsRequestBody_1.ExportSubscriptionsRequestBody,
     "ExportSubscriptionsSuccessResponse": ExportSubscriptionsSuccessResponse_1.ExportSubscriptionsSuccessResponse,
     "Filter": Filter_1.Filter,
