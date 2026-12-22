@@ -41,6 +41,7 @@ export * from './EstimateNotificationRecipientsRequest';
 export * from './EstimateNotificationRecipientsRequestAllOf';
 export * from './EstimateNotificationRecipientsSuccessResponse';
 export * from './ExportEventsSuccessResponse';
+export * from './ExportSubscriptionsFilter';
 export * from './ExportSubscriptionsRequestBody';
 export * from './ExportSubscriptionsSuccessResponse';
 export * from './Filter';

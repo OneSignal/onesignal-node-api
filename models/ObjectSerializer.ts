@@ -41,6 +41,7 @@ export * from './EstimateNotificationRecipientsRequest';
 export * from './EstimateNotificationRecipientsRequestAllOf';
 export * from './EstimateNotificationRecipientsSuccessResponse';
 export * from './ExportEventsSuccessResponse';
+export * from './ExportSubscriptionsFilter';
 export * from './ExportSubscriptionsRequestBody';
 export * from './ExportSubscriptionsSuccessResponse';
 export * from './Filter';
@@ -181,6 +182,7 @@ import { EstimateNotificationRecipientsRequest     , EstimateNotificationRecipie
 import { EstimateNotificationRecipientsRequestAllOf   , EstimateNotificationRecipientsRequestAllOfTargetChannelEnum   } from './EstimateNotificationRecipientsRequestAllOf';
 import { EstimateNotificationRecipientsSuccessResponse } from './EstimateNotificationRecipientsSuccessResponse';
 import { ExportEventsSuccessResponse } from './ExportEventsSuccessResponse';
+import { ExportSubscriptionsFilter, ExportSubscriptionsFilterFieldEnum  , ExportSubscriptionsFilterRelationEnum    } from './ExportSubscriptionsFilter';
 import { ExportSubscriptionsRequestBody } from './ExportSubscriptionsRequestBody';
 import { ExportSubscriptionsSuccessResponse } from './ExportSubscriptionsSuccessResponse';
 import { Filter       , FilterRelationEnum   } from './Filter';
@@ -313,6 +315,8 @@ let enumsMap: Set<string> = new Set<string>([
     "EmailWarmUpRequestStrategyEnum",
     "EstimateNotificationRecipientsRequestTargetChannelEnum",
     "EstimateNotificationRecipientsRequestAllOfTargetChannelEnum",
+    "ExportSubscriptionsFilterFieldEnum",
+    "ExportSubscriptionsFilterRelationEnum",
     "FilterRelationEnum",
     "FilterExpressionRelationEnum",
     "FilterExpressionOperatorEnum",
@@ -402,6 +406,7 @@ let typeMap: {[index: string]: any} = {
     "EstimateNotificationRecipientsRequestAllOf": EstimateNotificationRecipientsRequestAllOf,
     "EstimateNotificationRecipientsSuccessResponse": EstimateNotificationRecipientsSuccessResponse,
     "ExportEventsSuccessResponse": ExportEventsSuccessResponse,
+    "ExportSubscriptionsFilter": ExportSubscriptionsFilter,
     "ExportSubscriptionsRequestBody": ExportSubscriptionsRequestBody,
     "ExportSubscriptionsSuccessResponse": ExportSubscriptionsSuccessResponse,
     "Filter": Filter,

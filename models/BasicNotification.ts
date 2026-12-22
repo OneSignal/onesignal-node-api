@@ -397,7 +397,7 @@ export class BasicNotification {
     */
     'email_body'?: string;
     /**
-    * Channel: Email The name the email is from. If not specified, will default to \"from name\" set in the OneSignal Dashboard Email Settings. 
+    * Channel: Email The name the email is sent from. Defaults to the Sender Name in the OneSignal Dashboard Email Settings. Supports Message Personalization (Liquid). 
     */
     'email_from_name'?: string;
     /**
