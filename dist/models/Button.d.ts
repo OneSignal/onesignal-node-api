@@ -2,6 +2,7 @@ export declare class Button {
     'id': string;
     'text'?: string;
     'icon'?: string;
+    'icon_type'?: string;
     static readonly discriminator: string | undefined;
     static readonly attributeTypeMap: Array<{
         name: string;

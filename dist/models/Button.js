@@ -28,6 +28,12 @@ Button.attributeTypeMap = [
         "baseName": "icon",
         "type": "string",
         "format": ""
+    },
+    {
+        "name": "icon_type",
+        "baseName": "icon_type",
+        "type": "string",
+        "format": ""
     }
 ];
 //# sourceMappingURL=Button.js.map
