@@ -11,6 +11,10 @@ export class Button {
     'id': string;
     'text'?: string;
     'icon'?: string;
+    /**
+    * iOS 15+ only. Whether icon names a template image bundled in your app (custom) or an SF Symbol (system). Use custom or system. Defaults to custom when icon is set.
+    */
+    'icon_type'?: string;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -30,6 +34,12 @@ export class Button {
         {
             "name": "icon",
             "baseName": "icon",
+            "type": "string",
+            "format": ""
+        },
+        {
+            "name": "icon_type",
+            "baseName": "icon_type",
             "type": "string",
             "format": ""
         }    ];

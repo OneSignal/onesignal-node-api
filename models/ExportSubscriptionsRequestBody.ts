@@ -5,6 +5,7 @@
  * Contact: devrel@onesignal.com
  */
 
+import { ExportSubscriptionsFilter } from './ExportSubscriptionsFilter';
 import { HttpFile } from '../http/http';
 
 export class ExportSubscriptionsRequestBody {
@@ -25,9 +26,13 @@ export class ExportSubscriptionsRequestBody {
     */
     'segment_id'?: string;
     /**
-    * Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided.
+    * Set to true to include unsubscribed subscriptions in the export. Defaults to false when segment_id or segment_name is provided, so segment-filtered exports only return subscribed subscriptions. Defaults to true when no segment is provided. Cannot be sent with a subscription_status filter in subscription_filters.
     */
     'include_unsubscribed'?: boolean;
+    /**
+    * Filters that choose which Subscriptions of the segment\'s users are exported. A Subscription is exported only when it matches every filter. Requires segment_id or segment_name, and user-based segmentation enabled for the app.
+    */
+    'subscription_filters'?: Array<ExportSubscriptionsFilter>;
 
     static readonly discriminator: string | undefined = undefined;
 
@@ -60,6 +65,12 @@ export class ExportSubscriptionsRequestBody {
             "name": "include_unsubscribed",
             "baseName": "include_unsubscribed",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "subscription_filters",
+            "baseName": "subscription_filters",
+            "type": "Array<ExportSubscriptionsFilter>",
             "format": ""
         }    ];
 

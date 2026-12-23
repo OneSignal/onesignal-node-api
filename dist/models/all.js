@@ -57,6 +57,7 @@ __exportStar(require("./EstimateNotificationRecipientsRequest"), exports);
 __exportStar(require("./EstimateNotificationRecipientsRequestAllOf"), exports);
 __exportStar(require("./EstimateNotificationRecipientsSuccessResponse"), exports);
 __exportStar(require("./ExportEventsSuccessResponse"), exports);
+__exportStar(require("./ExportSubscriptionsFilter"), exports);
 __exportStar(require("./ExportSubscriptionsRequestBody"), exports);
 __exportStar(require("./ExportSubscriptionsSuccessResponse"), exports);
 __exportStar(require("./Filter"), exports);
